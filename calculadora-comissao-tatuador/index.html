@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comissão de tatuador: como calcular sobre o líquido, com calculadora grátis · INKontrol</title>
-  <meta name="description" content="Como calcular a comissão do tatuador do jeito certo: sobre o líquido, depois da taxa da maquininha. Percentuais comuns, sinal, produto, retoque e parcelamento, com calculadora grátis que mostra quanto vai pro tatuador e quanto fica no estúdio." />
+  <title>Como calcular comissão de tatuador, com calculadora · INKontrol</title>
+  <meta name="description" content="Como calcular a comissão do tatuador sobre o líquido, depois da taxa da maquininha: percentuais comuns, sinal, produto, retoque e uma calculadora grátis." />
   <link rel="canonical" href="https://www.inkontrol.com.br/calculadora-comissao-tatuador/" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="color-scheme" content="light dark" />
@@ -38,7 +38,7 @@
         "description": "Como calcular a comissão do tatuador sobre o líquido, depois da taxa da maquininha: percentuais comuns, sinal, produto, retoque, parcelamento e uma calculadora grátis.",
         "inLanguage": "pt-BR",
         "datePublished": "2026-11-24",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-11-30",
         "author": { "@type": "Organization", "name": "INKontrol", "url": "https://www.inkontrol.com.br/" },
         "publisher": { "@type": "Organization", "name": "INKontrol", "logo": { "@type": "ImageObject", "url": "https://www.inkontrol.com.br/assets/brand/inkontrol-icone-fundo-tinta-180px.png" } },
         "image": "https://www.inkontrol.com.br/assets/brand/og-image.png",
@@ -130,7 +130,7 @@
     .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px 24px; margin: 20px 0; }
     .box.alerta { border-color: var(--brand); background: var(--brand-light); } .box.alerta p { color: var(--text); margin: 0; }
     .box h3 { margin-top: 0; }
-    table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; } .cmp th, .cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; } .cmp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .cmp td { color: var(--text); } .cmp td.num, .cmp th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; } .cmp td:not(:first-child) { white-space: nowrap; } .cmp th, .cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; } .cmp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .cmp td { color: var(--text); } .cmp td.num, .cmp th.num { text-align: right; font-variant-numeric: tabular-nums; }
     .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; background: var(--surface-2); border-radius: var(--r); padding: 14px 16px; color: var(--text); margin: 8px 0 18px; line-height: 1.7; overflow-x: auto; }
 
     /* Calculadora */
@@ -202,7 +202,7 @@
         <svg class="ic ic-moon"><use href="#i-moon"/></svg>
       </button>
       <a href="https://app.inkontrol.com.br" class="btn btn-ghost">Entrar</a>
-      <a href="https://app.inkontrol.com.br/cadastro" class="btn btn-primary btn-sm">Testar grátis</a>
+      <a href="https://app.inkontrol.com.br/cadastro?utm_source=site&utm_medium=topo&utm_campaign=calculadora-comissao" class="btn btn-primary btn-sm">Testar grátis</a>
     </div>
   </div>
 </nav>
@@ -352,12 +352,12 @@
     <section id="faq">
       <h2>Perguntas frequentes</h2>
       <div class="faq-list">
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Comissão é sobre o bruto ou sobre o líquido? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Sobre o líquido, que é o valor pago menos a taxa da maquininha. Sobre o bruto, o estúdio paga comissão sobre um dinheiro que nunca entrou. Numa tatuagem de R$ 1.000 no parcelado com taxa de 5%, a diferença é R$ 25 a 50% de comissão; em 30 tatuagens por mês, R$ 750.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Qual o percentual mais comum? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">No Brasil, o tatuador costuma ficar entre 50% e 70% do líquido quando o estúdio fornece material, estrutura e clientes. Quem traz material e clientela própria negocia mais, ou paga aluguel de cadeira. Não existe percentual previsto em lei: é contrato.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Quem paga a taxa da maquininha? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Sobre o líquido, os dois, na proporção da comissão, porque a taxa sai antes da divisão. Sobre o bruto, o estúdio absorve a taxa inteira.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">O sinal entra na comissão? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Entra, porque é parte do pagamento. O comum é pagar a comissão quando a sessão é concluída, somando sinal e restante, cada um com a própria taxa.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Produto vendido na sessão paga comissão? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Normalmente não, ou com outro percentual. É venda de produto, com margem própria, e fica fora da base da tatuagem.</div></div>
-        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Retoque de cortesia gera comissão? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Sem cobrança não há base, então não há comissão; é custo do trabalho original. Um valor fixo pelo tempo do tatuador é política interna, combinada antes.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Comissão de tatuador é calculada sobre o bruto ou sobre o líquido? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Sobre o líquido, que é o valor pago menos a taxa da maquininha. Se o estúdio calcula sobre o bruto, ele paga comissão sobre um dinheiro que nunca entrou: a taxa do cartão ficou com a operadora. Numa tatuagem de R$ 1.000 no crédito parcelado com taxa de 5%, a diferença é R$ 25 de comissão a 50%; em 30 tatuagens por mês, R$ 750.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Qual o percentual de comissão mais comum para tatuador? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">No Brasil o mais comum é o tatuador ficar entre 50% e 70% do líquido quando o estúdio fornece material, estrutura e clientes, e o estúdio ficar com o restante. Tatuador que traz o próprio material e os próprios clientes costuma negociar percentual maior ou um aluguel fixo de cadeira. Não existe regra legal pro percentual: é contrato entre as partes.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Quem paga a taxa da maquininha, o estúdio ou o tatuador? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Quando a comissão é sobre o líquido, a taxa é dividida na mesma proporção da comissão, porque sai antes da divisão. Quando é sobre o bruto, o estúdio absorve a taxa inteira. Por isso o modelo líquido é o mais justo e o mais comum em estúdio organizado.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">O sinal entra na comissão? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Entra, porque sinal é parte do pagamento da tatuagem. O que muda é o momento: o mais comum é pagar a comissão quando a sessão é concluída, somando sinal e restante, cada um com a própria taxa de pagamento.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Produto vendido na sessão paga comissão? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Normalmente não, ou paga um percentual diferente. Pomada, protetor e camiseta são venda de produto, com margem própria, e devem ficar separados do valor da tatuagem na hora de calcular a comissão.</div></div>
+        <div class="faq-item"><button class="faq-q" type="button" onclick="toggleFaq(this)">Retoque de cortesia gera comissão? <svg class="ic"><use href="#i-chevron-down"/></svg></button><div class="faq-a">Se não houve cobrança, não há base de cálculo, então não há comissão. É um custo do trabalho original. Alguns estúdios combinam um valor fixo pequeno pelo tempo do tatuador; isso é política interna, e o importante é estar escrito antes.</div></div>
       </div>
     </section>
 
@@ -390,6 +390,7 @@
         <h4>Contato</h4>
         <a href="mailto:contato@inkontrol.com.br">contato@inkontrol.com.br</a>
         <a href="https://wa.me/5511927816952?text=Ol%C3%A1!%20Vi%20o%20INKontrol%20no%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp de suporte</a>
+        <a href="https://app.inkontrol.com.br">Entrar no sistema</a>
         <a href="https://app.inkontrol.com.br/termos" target="_blank" rel="noopener">Termos de uso</a>
         <a href="https://app.inkontrol.com.br/privacidade" target="_blank" rel="noopener">Privacidade</a>
       </div>
@@ -427,6 +428,9 @@
   function setBase(b) { base = b; document.getElementById('b-liq').classList.toggle('on', b === 'liquido'); document.getElementById('b-bru').classList.toggle('on', b === 'bruto'); calcular(); }
   function onForma() { var s = document.getElementById('c-forma'); if (s.value !== 'custom') document.getElementById('c-taxa').value = s.value; calcular(); }
   function calcular() {
+    // Taxa digitada na mão diferente da forma escolhida: o select passa a mostrar "Outra taxa".
+    var selForma = document.getElementById('c-forma');
+    if (selForma && selForma.value !== 'custom' && Math.abs(num('c-taxa') - parseFloat(selForma.value)) > 0.0001) selForma.value = 'custom';
     var valor = num('c-valor'), pct = num('c-pct') / 100, taxaPct = num('c-taxa') / 100, sinal = Math.min(num('c-sinal'), valor), produto = num('c-produto'), qtd = Math.max(0, Math.round(num('c-qtd')));
     var restante = valor - sinal;
     var taxa = restante * taxaPct;                 // sinal no Pix: sem taxa
