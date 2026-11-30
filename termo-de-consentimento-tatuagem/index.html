@@ -138,7 +138,7 @@
     .grid3 .ic { color: var(--brand-text); width: 24px; height: 24px; margin-bottom: 10px; }
     @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr; } }
     .lista-check { list-style: none; margin-left: 0 !important; } .lista-check li { display: flex; gap: 10px; } .lista-check .ic { color: var(--ok); width: 18px; height: 18px; margin-top: 5px; }
-    table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; } .cmp th, .cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; } .cmp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .cmp td { color: var(--text); }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; } .cmp th, .cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; } .cmp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .cmp td { color: var(--text); } @media (max-width: 400px) { table.cmp { font-size: 13px; } .cmp th, .cmp td { padding: 8px 6px; } }
 
     /* Gerador */
     .gerador { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 28px; margin-top: 24px; }
@@ -169,7 +169,7 @@
     @media print {
       @page { size: A4; margin: 13mm; }
       body { background: #fff; }
-      nav, header, footer, .artigo > section:not(#gerador), .gerador, .so-tela, .crumbs { display: none !important; }
+      nav, header, footer, .artigo > section:not(#gerador), .gerador, .so-tela, .crumbs, .cta { display: none !important; }
       .artigo, .container { max-width: none; padding: 0; }
       #folha { display: block !important; border: none; border-radius: 0; padding: 0; margin: 0; }
     }
@@ -445,7 +445,7 @@ Autorizo a realização da tatuagem descrita neste termo pelo(a) tatuador(a) ide
         <p class="micro">Na janela de impressão, escolha "Salvar como PDF" pra ter o arquivo. Funciona no celular também. Lembre: o termo é assinado depois do decalque, um por sessão.</p>
       </div>
 
-      <div class="lead-ok so-tela" id="lead-ok" hidden>Contato recebido, obrigado. O gerador está liberado. Quando quiser o <strong>termo digital Grátis</strong> (assinado no tablet depois do decalque, um por sessão, guardado junto da ficha), <a id="lead-ok-link" href="https://app.inkontrol.com.br/cadastro?utm_source=site&utm_medium=termo&utm_campaign=lead">crie o acesso aqui</a>: leva dois minutos.</div>
+      <div class="lead-ok so-tela" id="lead-ok" hidden>Contato recebido, obrigado. O gerador está liberado. Quando quiser o <strong>termo digital Grátis</strong> (assinado no tablet depois do decalque, um por sessão, guardado junto da ficha), <a id="lead-ok-link" href="https://app.inkontrol.com.br/cadastro?utm_source=site&utm_medium=artigo&utm_campaign=termo-consentimento">crie o acesso aqui</a>: leva dois minutos.</div>
       <div id="folha" aria-live="polite"></div>
     </section>
 
@@ -575,11 +575,12 @@ Autorizo a realização da tatuagem descrita neste termo pelo(a) tatuador(a) ide
   var LS_GER = 'ik_termo_geracoes', LS_LEAD = 'ik_lead_ok';
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lss(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var pendente = null, tsWidget = null, tsToken = '';
+  var pendente = null, tsWidget = null, tsToken = '', tsTentativas = 0;
   function gerarTermo(imprimir) {
+    // Só a impressão conta como termo gerado; pré-visualizar é livre (2026-11-30).
     var n = Number(ls(LS_GER) || 0);
-    if (n >= 1 && !ls(LS_LEAD)) { pendente = imprimir; abrirLead(); return; }
-    lss(LS_GER, String(n + 1));
+    if (imprimir && n >= 1 && !ls(LS_LEAD)) { pendente = imprimir; abrirLead(); return; }
+    if (imprimir) lss(LS_GER, String(n + 1));
     montarTermo(imprimir);
   }
   function abrirLead() {
@@ -591,7 +592,7 @@ Autorizo a realização da tatuagem descrita neste termo pelo(a) tatuador(a) ide
   function fecharLead() { document.getElementById('lead-modal').hidden = true; }
   function renderTurnstile() {
     if (tsWidget !== null) return;
-    if (!window.turnstile) { setTimeout(renderTurnstile, 400); return; }
+    if (!window.turnstile) { tsTentativas += 1; if (tsTentativas > 25) { erroLead('A verificação anti-robô não carregou. Se você usa bloqueador de anúncios, libere este site e recarregue a página.'); return; } setTimeout(renderTurnstile, 400); return; }
     tsWidget = window.turnstile.render('#l-turnstile', { sitekey: TS_KEY, size: 'flexible', theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; }, 'error-callback': function () { tsToken = ''; } });
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecharLead(); });
@@ -631,7 +632,8 @@ Autorizo a realização da tatuagem descrita neste termo pelo(a) tatuador(a) ide
       lss(LS_LEAD, '1'); fecharLead();
       var ok = document.getElementById('lead-ok'); ok.hidden = false;
       var link = document.getElementById('lead-ok-link');
-      link.href = 'https://app.inkontrol.com.br/cadastro?utm_source=site&utm_medium=termo&utm_campaign=lead&nome=' + encodeURIComponent(nome) + '&email=' + encodeURIComponent(email) + '&celular=' + encodeURIComponent(cel) + '&estudio=' + encodeURIComponent(val('g-nome'));
+      // Sem dado pessoal na URL (o cadastro do app não lê e ficaria no histórico; LGPD).
+      link.href = 'https://app.inkontrol.com.br/cadastro?utm_source=site&utm_medium=artigo&utm_campaign=termo-consentimento';
       var imp = pendente; pendente = null; montarTermo(imp === null ? false : imp);
     }).catch(function () { btn.disabled = false; btn.textContent = 'Liberar o gerador'; erroLead('Sem conexão agora. Tente de novo em instantes.'); });
   }
