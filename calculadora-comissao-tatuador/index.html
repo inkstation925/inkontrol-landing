@@ -130,7 +130,7 @@
     .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px 24px; margin: 20px 0; }
     .box.alerta { border-color: var(--brand); background: var(--brand-light); } .box.alerta p { color: var(--text); margin: 0; }
     .box h3 { margin-top: 0; }
-    table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; } .cmp td:not(:first-child) { white-space: nowrap; } .cmp th, .cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; } .cmp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .cmp td { color: var(--text); } .cmp td.num, .cmp th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 20px; } .cmp td:not(:first-child) { white-space: nowrap; } @media (max-width: 400px) { table.cmp { font-size: 13px; } .cmp th, .cmp td { padding: 8px 6px; white-space: normal; } } .cmp th, .cmp td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; } .cmp th { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .cmp td { color: var(--text); } .cmp td.num, .cmp th.num { text-align: right; font-variant-numeric: tabular-nums; }
     .formula { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; background: var(--surface-2); border-radius: var(--r); padding: 14px 16px; color: var(--text); margin: 8px 0 18px; line-height: 1.7; overflow-x: auto; }
 
     /* Calculadora */
