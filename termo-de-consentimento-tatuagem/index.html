@@ -144,9 +144,9 @@
     .gerador { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 28px; margin-top: 24px; }
     .gerador h3 { margin-top: 0; } .gerador h3 + .campos { margin-top: 12px; } .gerador h3.sep { margin-top: 22px; }
     .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin: 18px 0; }
-    .campo { display: flex; flex-direction: column; gap: 6px; } .campo.full { grid-column: 1 / -1; }
+    .campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; } .campo.full { grid-column: 1 / -1; }
     .campo label { font-size: 13px; font-weight: 600; color: var(--text); }
-    .campo input, .campo textarea, .campo select { font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg); color: var(--text); }
+    .campo input, .campo textarea, .campo select { font: inherit; font-size: 15px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r); background: var(--bg); color: var(--text); width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
     .campo textarea { min-height: 72px; resize: vertical; }
     .campo .dica { font-size: 12px; color: var(--muted); }
     .checks { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; } .checks label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
